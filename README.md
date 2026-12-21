@@ -27,7 +27,11 @@ A temporada 2020 terminou em fevereiro de 2021: os jogos de janeiro e fevereiro 
 
 ## Notebooks
 
-Os notebooks em `notebooks/` foram escritos para uma versão antiga do `campeonato-brasileiro-full.csv`
+`notebooks/financeiro-bilheteria.ipynb` analisa os boletins financeiros de 2018 a 2026: arrecadação, para onde vai
+o dinheiro da bilheteria (estádio, segurança, arbitragem, taxas, INSS e IRRF), jogos com prejuízo, clubes, estádios,
+tipos de ingresso e o efeito do público no resultado. Roda com os arquivos atuais, aqui e no Kaggle.
+
+Os demais notebooks em `notebooks/` foram escritos para uma versão antiga do `campeonato-brasileiro-full.csv`
 (colunas `Data`, `Placar`, `Vencedor`...) e não rodam com o arquivo atual sem ajustes.
 
 ## Contato
