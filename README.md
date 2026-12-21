@@ -34,6 +34,13 @@ tipos de ingresso e o efeito do público no resultado. Roda com os arquivos atua
 Os demais notebooks em `notebooks/` foram escritos para uma versão antiga do `campeonato-brasileiro-full.csv`
 (colunas `Data`, `Placar`, `Vencedor`...) e não rodam com o arquivo atual sem ajustes.
 
+## Licença
+
+Os dados e os notebooks estão sob a licença [Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.pt-br)
+([LICENSE](LICENSE)). Você pode usar, adaptar e redistribuir, inclusive para fins comerciais, desde que dê o crédito:
+
+> Adão Duque, *Dataset do Campeonato Brasileiro de Futebol*, https://github.com/adaoduque/Brasileirao_Dataset
+
 ## Contato
 
 Dúvidas, sugestões, críticas, favor utilizar um dos canais:<br />
