@@ -1,53 +1,195 @@
-Legenda - campeonato-brasileiro-full.csv
-ID - ID da partida
-Rodada : Rodada que aconteceu a partida
-Data : Data que ocorreu a partida
-Horário :  Horário que ocorreu a partida
-Dia : Dia da semana que ocorreu a partida
-Mandante : Clube mandante                      
-Visitante : Clube Visitante
-formacao_mandante: Formação do mandante
-formacao_visitante: Formação do visitante
-tecnico_mandante: Técnico do mandante
-tecnico_visitante: Técnico do visitante
-Vencedor : Clube vencedor da partida. Quando tiver "-", é um empate
-Arena : Arena que ocorreu a partida                      
-mandante_Placar : Gols que o clube mandante fez na partida                      
-visitante_Placar : Gols que o clube visitante fez na partida                      
-mandante_Estado : Estado do clube mandatorio                      
-visitante_Estado : Estado do clube visitante
+Dataset do Campeonato Brasileiro de Futebol (Série A) - 2003 a 2026
+
+Todos os arquivos usam vírgula como separador, texto entre aspas e codificação UTF-8.
+A chave que liga os arquivos é o ID da partida: coluna ID em campeonato-brasileiro-full.csv e
+campeonato-brasileiro-boletins.csv, e partida_id nos demais.
+Temporada: a de 2020 terminou em fevereiro de 2021 (pandemia); os jogos de jan/fev de 2021 são da temporada 2020.
+Valores em reais (R$), com ponto como separador decimal.
+
+Cobertura
+- campeonato-brasileiro-full.csv: 2003 a 2026 (técnicos e formações a partir de 2014; arrecadação a partir de 2018)
+- campeonato-brasileiro-gols.csv, campeonato-brasileiro-cartoes.csv: 2014 a 2026
+- campeonato-brasileiro-estatisticas-full.csv: 2015 a 2026 (2014 só em 16 jogos)
+- boletins financeiros, súmulas e arbitragem: 2018 a 2026
 
 
-Legenda - campeonato-brasileiro-estatisticas-full.csv
-partida_ID - ID da partida
-Rodada - Rodada da partida
-Clube - Nome do clube
-Chutes - Finalizações
-Chutes a gol - Finalizações na direção do gol
-Posse de bola - Percentual da posse de bola
-Passes - Quantidade de passes que o clube deu na partida
-precisao_passes - Percentual da precisão de passe
-Faltas - Quantidade de faltas cometidas na partida
-cartao_amarelo - Quantidade de cartões amarelos para o clube na partida
-cartao_vermelho - Quantidade de cartões vermelhos para o clube na partida
-Impedimentos - Quantidade de impedimentos para o clube na partida
-Escanteios - Quantidade de escanteios para o clube na partida
+Legenda - campeonato-brasileiro-full.csv (uma linha por partida)
+ID : ID da partida
+rodata : Rodada da partida
+data : Data da partida (dd/mm/aaaa)
+hora : Horário da partida (hh:mm)
+mandante : Clube mandante
+visitante : Clube visitante
+formacao_mandante : Formação tática do mandante (ex.: 4-2-3-1)
+formacao_visitante : Formação tática do visitante
+tecnico_mandante : Técnico do mandante
+tecnico_visitante : Técnico do visitante
+vencedor : Clube vencedor da partida. Quando for "-", é um empate
+arena : Estádio da partida
+mandante_Placar : Gols do mandante
+visitante_Placar : Gols do visitante
+mandante_Estado : Estado (UF) do mandante
+visitante_Estado : Estado (UF) do visitante
+arrecadacao : Renda bruta da partida em R$ (soma dos setores do boletim financeiro, sem impostos e despesas)
 
 
-Legenda - campeonato-brasileiro-gols.csv
-partida_ID - ID da partida
-Rodada - Rodada da partida
-Clube - Nome do clube
-Atleta - Nome do atleta que fez o gol
-Minuto - Minuto na partida em que o gol foi marcado
+Legenda - campeonato-brasileiro-gols.csv (uma linha por gol; jogos 0 x 0 não aparecem)
+partida_id : ID da partida
+rodata : Rodada da partida
+clube : Clube a quem o gol foi creditado
+atleta : Jogador que marcou o gol
+minuto : Minuto do gol ("45+2" = 2 minutos de acréscimo)
+tipo_de_gol : "Penalty", "Gol Contra" ou vazio para gol normal. No gol contra, clube é o time beneficiado
 
 
-Legenda - campeonato-brasileiro-cartoes.csv
-partida_ID - ID da partida
-Rodada - Rodada da partida
-Clube - Nome do clube
-Cartao - Cor do cartão aplicado
-Atleta - Nome do atleta punido pelo cartão
-num_camisa - Número da camisa do atleta
-Posicao - Posição na partida em que o atleta se encontra
-Minuto - Minuto na partida em que o cartão foi aplicado
+Legenda - campeonato-brasileiro-cartoes.csv (uma linha por cartão, em ordem cronológica dentro da partida)
+partida_id : ID da partida
+rodata : Rodada da partida
+clube : Clube do jogador
+cartao : Amarelo ou Vermelho. O segundo amarelo aparece como um amarelo e um vermelho
+atleta : Jogador punido
+num_camisa : Número da camisa
+posicao : Posição do jogador (Goleiro, Zagueiro, Meio-campo, Atacante)
+minuto : Minuto do cartão; vazio para cartão aplicado depois do jogo (registrado na súmula)
+
+
+Legenda - campeonato-brasileiro-estatisticas-full.csv (uma linha por clube em cada partida, mandante primeiro)
+partida_id : ID da partida
+rodata : Rodada da partida
+clube : Clube
+chutes : Finalizações
+chutes_no_alvo : Finalizações na direção do gol
+posse_de_bola : Percentual de posse de bola (ex.: "55%")
+passes : Passes realizados
+precisao_passes : Percentual de passes certos
+faltas : Faltas cometidas
+cartao_amarelo : Cartões amarelos do clube
+cartao_vermelho : Cartões vermelhos do clube. De 2015 a 2023 o segundo amarelo conta só como vermelho
+impedimentos : Impedimentos
+escanteios : Escanteios
+Campos vazios = não informados pela fonte (Google ou ge).
+
+
+Legenda - campeonato-brasileiro-boletins.csv (uma linha por partida; boletim financeiro oficial da CBF)
+ID : ID da partida
+temporada : Temporada
+rodada : Rodada da partida
+data : Data da partida
+mandante : Clube mandante
+visitante : Clube visitante
+arena : Estádio da partida
+tipo_boletim : "completo" = arrecadação, despesas e retenções
+status_conferencia : Resultado da conferência da leitura do PDF:
+    OK = todos os totais impressos conferem com as linhas lidas
+    VALIDADO = conferido manualmente com o PDF
+    VALIDADO_COM_DIVERGENCIA = conferido manualmente, mas o próprio boletim tem totais que não fecham
+    OK_COM_AVISOS = totais conferem, com algum aviso menor
+conferido_manualmente : "sim" quando a leitura foi revisada manualmente
+ingressos_disponiveis : Ingressos colocados à venda (soma dos setores)
+ingressos_devolvidos : Ingressos devolvidos
+publico_total : Público total (ingressos utilizados, incluindo gratuidades)
+publico_pagante : Público pagante (público total - gratuidades)
+gratuidades : Gratuidades e cortesias
+renda_bruta : Renda bruta em R$ (soma dos setores)
+ticket_medio : renda_bruta / publico_pagante
+despesas : Soma das despesas do boletim
+resultado_liquido : renda_bruta - despesas
+receita_liquida_boletim : Receita líquida impressa no boletim
+resultado_final_boletim : Resultado final impresso no boletim (quando existe)
+retencoes : Soma das retenções (INSS, IRRF e outros descontos que não entram no resultado)
+despesa_federacao ... despesa_outras : Despesas somadas por categoria (ver categoria em campeonato-brasileiro-boletins-despesas.csv);
+    despesa_impostos soma INSS e IRRF; despesa_outras soma operacional e outros
+
+
+Legenda - campeonato-brasileiro-boletins-ingressos.csv (uma linha por setor/tipo de ingresso do boletim)
+partida_id : ID da partida
+rodada : Rodada da partida
+mandante : Clube mandante
+visitante : Clube visitante
+ordem : Ordem da linha no boletim
+setor : Setor e tipo de ingresso como impressos no boletim
+tipo_ingresso : Tipo normalizado: inteira, meia, socio, carne, promocional, gratuidade ou outro
+torcida_visitante : "sim" quando o setor é da torcida visitante
+disponiveis : Ingressos disponíveis no setor
+devolvidos : Ingressos devolvidos
+vendidos : Ingressos utilizados/vendidos
+preco : Preço unitário em R$
+arrecadacao : Arrecadação do setor em R$
+
+
+Legenda - campeonato-brasileiro-boletins-despesas.csv (uma linha por item de despesa ou retenção do boletim)
+partida_id : ID da partida
+rodada : Rodada da partida
+mandante : Clube mandante
+visitante : Clube visitante
+tipo : "despesa" ou "retencao" (retenções não entram no resultado)
+grupo : Grupo da despesa no boletim (B1 aluguéis e seguros, B2 taxas e impostos, B3 despesas operacionais,
+    B4 outras deduções do mandante; "DESPESAS" nos boletins que não usam grupos; vazio nas retenções)
+ordem : Ordem do item no boletim
+descricao : Descrição como impressa no boletim
+categoria : Categoria atribuída pela descrição: inss, irrf, federacao, arbitragem, cbf, promocional, bilheteria,
+    seguranca, medico, seguro, estadio, operacional ou outros
+valor : Valor em R$
+
+
+Legenda - campeonato-brasileiro-sumulas.csv (uma linha por partida; súmula oficial da CBF)
+partida_id : ID da partida
+temporada, rodada, data, mandante, visitante : como nos outros arquivos
+estadio_sumula : Estádio / cidade como escritos na súmula
+arbitro, arbitro_uf, arbitro_categoria, arbitro_fifa : Árbitro principal, UF, categoria (FIFA, CBF, AB...) e se é FIFA
+assistente_1, assistente_2 : Árbitros assistentes
+quarto_arbitro : Quarto árbitro
+var, var_fifa : Árbitro de vídeo e se é FIFA (vazio em jogos sem VAR)
+oficiais_fifa : Quantidade de oficiais FIFA na partida
+tecnico_mandante, tecnico_visitante : Técnicos como escritos na súmula
+mandante_placar_intervalo, visitante_placar_intervalo : Placar do primeiro tempo
+mandante_placar_sumula, visitante_placar_sumula : Placar final na súmula
+inicio_1t, fim_1t, inicio_2t, fim_2t : Horários de início e fim de cada tempo
+acrescimo_1t, acrescimo_2t : Acréscimos em minutos
+atraso_inicio_1t, atraso_inicio_2t : Atraso no início de cada tempo, em minutos
+atraso_entrada_mandante, atraso_entrada_visitante : Atraso na entrada em campo, em minutos
+cartoes_amarelos, cartoes_vermelhos : Cartões registrados na súmula
+substituicoes : Substituições realizadas
+publicacao_sumula : Data e hora de publicação da súmula
+id_jogo_cbf : Número do jogo na CBF
+
+
+Legenda - campeonato-brasileiro-arbitragem.csv (uma linha por oficial em cada partida)
+partida_id : ID da partida
+temporada, rodada, data, mandante, visitante : como nos outros arquivos
+ordem : Ordem do oficial na escala
+funcao : Função como descrita na súmula
+grupo_funcao : Função normalizada: arbitro, assistente, assistente_adicional, quarto_arbitro, quinto_arbitro,
+    var, avar, suporte_var ou avaliacao (delegado, inspetor, analista)
+arbitro_id : ID do oficial (liga com campeonato-brasileiro-arbitros.csv)
+nome : Nome do oficial
+id_cbf : Código do oficial na CBF
+categoria : Categoria do oficial naquela partida (FIFA, VAR-FIFA, CBF, AB...)
+fifa : "sim" se era FIFA naquela partida
+uf : Federação (UF) do oficial
+fonte : "sumula" ou "api" (escala da API da CBF, usada para completar a equipe de VAR)
+
+
+Legenda - campeonato-brasileiro-arbitros.csv (uma linha por oficial de arbitragem)
+arbitro_id : ID do oficial
+nome : Nome
+id_cbf : Código na CBF
+uf : Federação (UF)
+categoria : Categoria na partida mais recente
+fifa : "sim" se a categoria mais recente é FIFA ou VAR-FIFA
+ja_foi_fifa : "sim" se já atuou como FIFA em alguma partida
+categorias : Todas as categorias em que já atuou
+jogos : Partidas em que atuou, em qualquer função
+jogos_arbitro, jogos_assistente, jogos_assistente_adicional, jogos_quarto_quinto_arbitro,
+jogos_var, jogos_avar, jogos_suporte_var, jogos_delegado_inspetor_analista : Partidas por função
+primeira_temporada, ultima_temporada : Primeira e última temporada em que atuou
+amarelos_como_arbitro, vermelhos_como_arbitro : Cartões nas partidas em que foi o árbitro principal
+vitorias_mandante_como_arbitro, empates_como_arbitro, vitorias_visitante_como_arbitro :
+    Resultados das partidas em que foi o árbitro principal
+
+
+Observações
+- 2005: 11 jogos foram anulados no caso Edílson Pereira de Carvalho; o arquivo traz o resultado dos jogos remarcados.
+- 2016: Chapecoense x Atlético-MG (última rodada) não foi disputado.
+- Pontos perdidos por punição (2003, 2004, 2010, 2013) não aparecem nos placares: calcule a tabela com cuidado.
+- Os nomes de técnicos vêm de fontes diferentes por ano e podem variar para a mesma pessoa (ex.: "A. Ferreira").
